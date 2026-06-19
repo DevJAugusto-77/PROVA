@@ -1,0 +1,127 @@
+/* ==========================================================================
+   ESTILIZAÇÃO COMPLETA DA TELA DE LOGIN - NOVO PADRÃO AZUL E BRANCO
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body, html {
+    height: 100%;
+    width: 100%;
+    overflow: hidden; /* Evita barras de rolagem desnecessárias */
+    background-color: #f8f9fa; /* Fundo claro e limpo */
+}
+
+.login-container {
+    display: flex;
+    width: 100vw;  
+    height: 100vh; 
+}
+
+/* Lado Esquerdo - Design curvado com o Azul Principal */
+.side-design {
+    flex: 1;
+    background: #0056b3; /* Novo Azul Principal */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    border-radius: 0 40% 40% 0; 
+    z-index: 2;
+    box-shadow: 10px 0 30px rgba(0,0,0,0.08);
+}
+
+.logo-img {
+    width: 50%; 
+    max-width: 400px;
+    filter: drop-shadow(0px 4px 8px rgba(0,0,0,0.15));
+}
+
+/* Lado Direito - Conteúdo do Formulário Limpo e Claro */
+.login-content {
+    flex: 1;
+    background-color: #ffffff; /* Fundo puramente branco */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center; 
+    padding: 0 10%;
+}
+
+form {
+    width: 100%;
+    max-width: 400px; 
+}
+
+h1 {
+    color: #212529; /* Texto escuro profissional */
+    font-size: 3.5rem;
+    font-weight: 300;
+    margin-bottom: 40px;
+    letter-spacing: 8px;
+    text-align: center;
+}
+
+.input-group {
+    margin-bottom: 25px;
+}
+
+/* Inputs adaptados para o fundo branco */
+input {
+    width: 100%;
+    padding: 15px;
+    background: #ffffff; 
+    border: 1px solid #ced4da; /* Borda cinza suave */
+    border-radius: 8px;
+    color: #212529;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+/* Foco no Input com destaque em Azul */
+input:focus {
+    border-color: #0056b3;
+    box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.15);
+}
+
+/* Botão de Login Azul */
+.btn-login {
+    width: 100%;
+    padding: 14px 18px;
+    background: linear-gradient(90deg, #0066d6, #004bb5);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(4, 46, 105, 0.18);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(4, 46, 105, 0.22);
+}
+
+.btn-login:active {
+    transform: translateY(0);
+    opacity: 0.95;
+}
+
+.error-msg {
+    color: #c92a2a;
+    margin-top: 12px;
+    text-align: center;
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+    .login-container { flex-direction: column; }
+    .side-design { border-radius: 0 0 40% 40%; height: 220px; }
+    h1 { font-size: 2.4rem; }
+}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - InfoTech</title>
+    <link rel="stylesheet" href="../styles/login.css">
+</head>
+<body>
+    <main class="login-container">
+        <div class="side-design">
+            <h1>Bem-vindo ao SisteInfo</h1>
+        </div>
+
+        <section class="login-content">
+            <h1>LOGIN</h1>
+            <form id="loginForm">
+                <div class="input-group">
+                    <input type="text" id="username" placeholder="Username" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn-login">LOGIN</button>
+                <p id="error-message" class="error-msg"></p>
+            </form>
+        </section>
+    </main>
+
+    <script src="../JS/api.js"></script>
+    <script src="../JS/login.js"></script>
+</body>
+</html>

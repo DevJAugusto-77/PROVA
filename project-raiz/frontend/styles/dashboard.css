@@ -1,0 +1,255 @@
+/* ==========================================================================
+   CONFIGURAÇÕES GLOBAIS - NOVO PADRÃO AZUL E BRANCO
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --blue-main: #0056b3;       /* Azul Principal */
+    --blue-dark: #003d80;       /* Azul Escuro para Hovers */
+    --blue-light: #e6f0fa;      /* Azul claro para tabelas e foco */
+    --bg-light: #f8f9fa;        /* Fundo principal claro */
+    --bg-card: #ffffff;         /* Cards puramente brancos */
+    --text-dark: #212529;       /* Texto principal escuro */
+    --text-muted: #6c757d;      /* Texto secundário cinza */
+    
+    /* Mantendo compatibilidade com as classes antigas do seu código */
+    --purple-main: var(--blue-main);
+    --purple-dark: var(--blue-dark);
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.dashboard-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* ==========================================================================
+   SIDEBAR (BARRA LATERAL)
+   ========================================================================== */
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background-color: #ffffff;
+    border-right: 1px solid #dee2e6;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 20px;
+}
+
+.sidebar-header {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.logo-sidebar {
+    width: 100%;
+    max-width: 150px;
+}
+
+.menu-label {
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.menu ul {
+    list-style: none;
+}
+
+.menu ul li {
+    margin-bottom: 8px;
+}
+
+.menu ul li a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 15px;
+    color: var(--text-dark);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.menu ul li a i {
+    font-size: 1.1rem;
+    width: 20px;
+}
+
+.menu ul li.active a,
+.menu ul li a:hover {
+    background-color: var(--blue-light);
+    color: var(--blue-main);
+}
+
+/* ==========================================================================
+   CONTEÚDO PRINCIPAL E CABEÇALHO
+   ========================================================================== */
+.main-content {
+    flex: 1;
+    height: 100vh;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.welcome-info h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #ffffff;
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid #dee2e6;
+}
+
+.user-profile span {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: var(--blue-main);
+}
+
+/* ==========================================================================
+   CARDS DE ESTATÍSTICA
+   ========================================================================== */
+.cards-grid {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.card {
+    flex: 1;
+    background-color: var(--bg-card);
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.card h3 {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+}
+
+.card-value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--blue-main) !important;
+}
+
+/* Barra de pesquisa */
+.search-bar {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #ced4da;
+    padding: 12px 20px;
+    border-radius: 8px;
+    gap: 15px;
+    margin-bottom: 25px;
+    max-width: 400px;
+}
+
+.search-bar i {
+    color: var(--text-muted);
+}
+
+.search-bar input {
+    border: none;
+    outline: none;
+    background: transparent !important;
+    width: 100%;
+    color: var(--text-dark) !important;
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   TABELAS PADRONIZADAS
+   ========================================================================== */
+.table-scroll {
+    max-height: calc(100vh - 380px);
+    overflow-y: auto;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.dashboard-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.dashboard-table th {
+    text-align: left;
+    color: var(--blue-main) !important;
+    font-size: 0.8rem;
+    padding: 15px;
+    text-transform: uppercase;
+    background-color: #ffffff;
+    border-bottom: 2px solid #dee2e6 !important;
+    position: sticky;
+    top: 0;
+}
+
+.dashboard-table td {
+    padding: 15px;
+    font-size: 0.9rem;
+    color: var(--text-dark) !important;
+    border-bottom: 1px solid #dee2e6 !important;
+}
+
+.dashboard-table tr:hover {
+    background-color: var(--blue-light);
+}
+
+.dashboard-table th:last-child,
+.dashboard-table td:last-child {
+    text-align: center;
+}
+
+/* Pílulas de Status */
+.status-pill {
+    display: inline-block;
+    width: 110px;
+    padding: 6px 0;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.status-instavel { background-color: #ffe3e3; color: #e03131; }
+.status-intermediario { background-color: #fff3bf; color: #f59f00; }
+.status-estavel { background-color: #e3fafc; color: #0c8599; }

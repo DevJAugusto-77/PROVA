@@ -1,0 +1,190 @@
+/* ==========================================================================
+   ESTILOS EXCLUSIVOS DA TELA DE ESTOQUE E MODAIS
+   ========================================================================== */
+
+.inventory-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.inventory-header p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Botão Adicionar Produto */
+.btn-add {
+    background-color: var(--blue-main);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-add:hover {
+    background-color: var(--blue-dark);
+}
+
+/* Botões de Ação na Tabela (Editar / Deletar) */
+.actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.btn-edit, .btn-delete {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.2s;
+    padding: 5px;
+}
+
+.btn-edit { color: var(--blue-main); }
+.btn-edit:hover { color: var(--blue-dark); }
+.btn-delete { color: #ff4d4d; }
+.btn-delete:hover { color: #cc0000; }
+
+/* ==========================================================================
+   MODAIS (JANELAS DE CADASTRO, EDIÇÃO E EXCLUSÃO)
+   ========================================================================== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 600px;
+    border: 1px solid #dee2e6;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #dee2e6;
+    padding-bottom: 15px;
+}
+
+.modal-header h3 {
+    color: var(--text-dark);
+    font-size: 1.3rem;
+}
+
+.close-modal {
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-muted);
+}
+
+.close-modal:hover { color: var(--text-dark); }
+
+/* Formulários do Modal */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1xl 1fr;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.form-group input, .form-group select {
+    padding: 12px;
+    background: #ffffff !important;
+    border: 1px solid #ced4da !important;
+    border-radius: 6px;
+    color: var(--text-dark) !important;
+    outline: none;
+}
+
+.form-group input:focus, .form-group select:focus {
+    border-color: var(--blue-main) !important;
+}
+
+/* Rodapé do Modal e Botões */
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    border-top: 1px solid #dee2e6;
+    padding-top: 20px;
+}
+
+.btn-save {
+    background: var(--blue-main);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.btn-save:hover { background: var(--blue-dark); }
+
+.btn-cancel {
+    background: #e2e8f0;
+    color: #475569;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.3s;
+}
+.btn-cancel:hover { background: #cbd5e1; }
+
+/* Customização para o Modal de Deletar */
+.modal-delete {
+    max-width: 450px;
+    text-align: center;
+}
+
+.delete-icon {
+    font-size: 3rem;
+    color: #ff4d4d;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.btn-confirm-delete {
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.btn-confirm-delete:hover { background: #cc0000; }
