@@ -97,3 +97,16 @@ router.post('/api/seed', (req, res) => {
         res.json({ success: true, affected: result.affectedRows });
     });
 });
+
+// Endpoint para estatísticas do dashboard
+router.get('/api/dashboard/estatisticas', (req, res) => {
+    const statsQuery = `SELECT COUNT(*) AS totalProdutos, SUM(quantidade < quantidade_minima) AS totalAlertas, SUM(quantidade * preco) AS valorEstoque FROM produtos`;
+    db.query(statsQuery, (err, results) => {
+        if (err) {
+            console.error('[DASHBOARD] erro estatisticas:', err.message);
+            return res.status(500).json({ error: err.message });
+        }
+        const row = results[0] || { totalProdutos: 0, totalAlertas: 0, valorEstoque: 0 };
+        res.json({ totalProdutos: row.totalProdutos, totalAlertas: row.totalAlertas || 0, valorEstoque: row.valorEstoque || 0 });
+    });
+});

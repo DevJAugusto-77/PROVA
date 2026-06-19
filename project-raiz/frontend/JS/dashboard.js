@@ -1,5 +1,5 @@
 // Arquivo: dashboard.js
-const API_URL = "http://localhost:3000";
+const API_URL = window.API_URL || "http://localhost:3000";
 // Função para buscar e exibir o nome do usuário logado no topo dinamicamente
 function inicializarUsuario() {
     const nomeSalvo = localStorage.getItem('nomeUsuario');
@@ -73,17 +73,20 @@ async function carregarTabelaDashboard() {
 
 // Inicialização: carrega os dados e injeta o nome do usuário assim que a página abre
 window.onload = () => {
-    inicializarUsuario(); // <-- Adicionado para exibir o nome dinâmico
+    inicializarUsuario();
     carregarEstatisticas();
     carregarTabelaDashboard();
 };
 
-// Filtro de busca na tabela do dashboard
-document.getElementById('inputBuscaGeral').addEventListener('input', function() {
-    const termo = this.value.toLowerCase();
-    const linhas = document.querySelectorAll('#tabelaProdutosDashboard tr');
-    linhas.forEach(tr => {
-        const texto = tr.innerText.toLowerCase();
-        tr.style.display = texto.includes(termo) ? '' : 'none';
+// Filtro de busca na tabela do dashboard (só adiciona se o input existir)
+const inputBusca = document.getElementById('inputBuscaGeral');
+if (inputBusca) {
+    inputBusca.addEventListener('input', function() {
+        const termo = this.value.toLowerCase();
+        const linhas = document.querySelectorAll('#tabelaProdutosDashboard tr');
+        linhas.forEach(tr => {
+            const texto = tr.innerText.toLowerCase();
+            tr.style.display = texto.includes(termo) ? '' : 'none';
+        });
     });
-});
+}
