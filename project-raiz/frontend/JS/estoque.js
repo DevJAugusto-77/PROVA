@@ -53,47 +53,48 @@ async function carregarProdutos() {
 }
 
 // --- FUNÇÕES DE CADASTRO ---
-const addModal = document.getElementById('addProductModal');
-const btnOpenAdd = document.getElementById('btnOpenAddModal');
-const btnCloseAddX = document.getElementById('closeAddX');
-const btnCancelAdd = document.getElementById('btnCancelAdd');
-const addForm = document.getElementById('addProductForm');
+const addModal = document.getElementById('productModal');
+const btnOpenAdd = document.getElementById('openModalBtn');
+const btnCloseAdd = document.getElementById('closeModalBtn');
+const btnCancelAdd = document.getElementById('closeModalBtn');
+const addForm = document.getElementById('productForm');
 
-if(btnOpenAdd) btnOpenAdd.onclick = () => addModal.style.display = 'flex';
-const fecharCadastro = () => { addModal.style.display = 'none'; addForm.reset(); };
-if(btnCloseAddX) btnCloseAddX.onclick = fecharCadastro;
-if(btnCancelAdd) btnCancelAdd.onclick = fecharCadastro;
+if (btnOpenAdd && addModal) btnOpenAdd.onclick = () => addModal.style.display = 'flex';
+const fecharCadastro = () => { if (addModal) addModal.style.display = 'none'; if (addForm) addForm.reset(); };
+if (btnCloseAdd) btnCloseAdd.onclick = fecharCadastro;
 
-addForm.onsubmit = async (e) => {
-    e.preventDefault();
-    const novoProduto = {
-        nome: document.getElementById('addNome').value,
-        codigo: document.getElementById('addCodigo').value,
-        categoria: document.getElementById('addCategoria').value,
-        quantidade: parseInt(document.getElementById('addQuantidade').value),
-        preco: parseFloat(document.getElementById('addPreco').value),
-        quantidade_minima: parseInt(document.getElementById('addQuantMinima').value),
-        data_cadastro: new Date().toISOString().split('T')[0]
-    };
+if (addForm) {
+    addForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const novoProduto = {
+            nome: document.getElementById('nomeProd').value,
+            codigo: document.getElementById('codProd').value,
+            categoria: document.getElementById('catProd').value,
+            quantidade: parseInt(document.getElementById('qtdProd').value),
+            preco: parseFloat(document.getElementById('precoProd').value),
+            quantidade_minima: parseInt(document.getElementById('qtdMinima').value),
+            data_cadastro: new Date().toISOString().split('T')[0]
+        };
 
-    try {
-        const response = await fetch(`${API_URL}/api/produtos`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(novoProduto)
-        });
-        const result = await response.json();
-        if (result.success) {
-            alert("Produto cadastrado com sucesso!");
-            fecharCadastro();
-            carregarProdutos();
-        } else {
-            alert("Erro ao cadastrar: " + result.error);
+        try {
+            const response = await fetch(`${API_URL}/api/produtos`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(novoProduto)
+            });
+            const result = await response.json();
+            if (result.success) {
+                alert("Produto cadastrado com sucesso!");
+                fecharCadastro();
+                carregarProdutos();
+            } else {
+                alert("Erro ao cadastrar: " + result.error);
+            }
+        } catch (error) {
+            console.error("Erro na requisição de cadastro:", error);
         }
-    } catch (error) {
-        console.error("Erro na requisição de cadastro:", error);
-    }
-};
+    });
+}
 
 // --- FUNÇÕES DE EDIÇÃO ---
 const editModal = document.getElementById('editProductModal');
@@ -106,52 +107,54 @@ function abrirModalEdicao(id) {
     const p = produtosLista.find(prod => prod.id === id);
     if (!p) return;
 
-    document.getElementById('editNome').value = p.nome;
-    document.getElementById('editCodigo').value = p.codigo;
-    document.getElementById('editCategoria').value = p.categoria;
-    document.getElementById('editQuantidade').value = p.quantidade;
-    document.getElementById('editPreco').value = p.preco;
-    document.getElementById('editQuantMinima').value = p.quantidade_minima;
-    document.getElementById('editDataCadastro').value = p.data_cadastro.split('T')[0];
+    const el = (id) => document.getElementById(id);
+    if (el('editNomeProd')) el('editNomeProd').value = p.nome;
+    if (el('editCodProd')) el('editCodProd').value = p.codigo;
+    if (el('editCatProd')) el('editCatProd').value = p.categoria;
+    if (el('editQtdProd')) el('editQtdProd').value = p.quantidade;
+    if (el('editPrecoProd')) el('editPrecoProd').value = p.preco;
+    if (el('editQtdMinima')) el('editQtdMinima').value = p.quantidade_minima;
+    if (el('editDataCadastro')) el('editDataCadastro').value = p.data_cadastro.split('T')[0];
 
-    editModal.style.display = 'flex';
+    if (editModal) editModal.style.display = 'flex';
 }
 
-const fecharEdicao = () => { editModal.style.display = 'none'; idProdutoEdicao = null; };
+const fecharEdicao = () => { if (editModal) editModal.style.display = 'none'; idProdutoEdicao = null; };
 if(btnCloseEditX) btnCloseEditX.onclick = fecharEdicao;
 if(btnCancelEdit) btnCancelEdit.onclick = fecharEdicao;
 
-editForm.onsubmit = async (e) => {
-    e.preventDefault();
-    
-    const produtoEditado = {
-        nome: document.getElementById('editNome').value,
-        codigo: document.getElementById('editCodigo').value,
-        categoria: document.getElementById('editCategoria').value,
-        quantidade: parseInt(document.getElementById('editQuantidade').value),
-        preco: parseFloat(document.getElementById('editPreco').value),
-        quantidade_minima: parseInt(document.getElementById('editQuantMinima').value)
-    };
+if (editForm) {
+    editForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const produtoEditado = {
+            nome: document.getElementById('editNomeProd').value,
+            codigo: document.getElementById('editCodProd').value,
+            categoria: document.getElementById('editCatProd').value,
+            quantidade: parseInt(document.getElementById('editQtdProd').value),
+            preco: parseFloat(document.getElementById('editPrecoProd').value),
+            quantidade_minima: parseInt(document.getElementById('editQtdMinima').value)
+        };
 
-    try {
-        const response = await fetch(`${API_URL}/api/produtos/${idProdutoEdicao}`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(produtoEditado)
-        });
+        try {
+            const response = await fetch(`${API_URL}/api/produtos/${idProdutoEdicao}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(produtoEditado)
+            });
 
-        const result = await response.json();
-        if (result.success) {
-            alert("Produto atualizado com sucesso!");
-            fecharEdicao();
-            carregarProdutos();
-        } else {
-            alert("Erro ao atualizar: " + result.error);
+            const result = await response.json();
+            if (result.success) {
+                alert("Produto atualizado com sucesso!");
+                fecharEdicao();
+                carregarProdutos();
+            } else {
+                alert("Erro ao atualizar: " + result.error);
+            }
+        } catch (error) {
+            console.error("Erro na edição:", error);
         }
-    } catch (error) {
-        console.error("Erro na edição:", error);
-    }
-};
+    });
+}
 
 // --- FUNÇÕES DE EXCLUSÃO ---
 const deleteModal = document.getElementById('deleteConfirmModal');
@@ -189,14 +192,17 @@ if(btnConfirmDelete) {
 }
 
 // Filtro de pesquisa no estoque
-document.getElementById('searchProduct').addEventListener('input', function () {
+const searchInput = document.getElementById('searchProduct');
+if (searchInput) {
+    searchInput.addEventListener('input', function () {
     const termo = this.value.toLowerCase();
     const linhas = document.querySelectorAll('#tbodyEstoque tr');
     linhas.forEach(tr => {
         const texto = tr.innerText.toLowerCase();
         tr.style.display = texto.includes(termo) ? '' : 'none';
     });
-});
+    });
+}
 
 // Inicialização da Página
 window.onload = () => {
